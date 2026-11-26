@@ -21,7 +21,11 @@
     },
     "csp": {
         "script-src": [
-            "https://www.googletagmanager.com"
+            "https://www.googletagmanager.com",
+            "'unsafe-inline'"
+        ],
+        "style-src": [
+            "'unsafe-inline'"
         ],
         "connect-src": [
             "https://*.google-analytics.com",
