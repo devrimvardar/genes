@@ -34,7 +34,8 @@
         ],
         "img-src": [
             "https://*.google-analytics.com",
-            "https://*.googletagmanager.com"
+            "https://*.googletagmanager.com",
+            "https://rxions.com"
         ]
     }
 }
