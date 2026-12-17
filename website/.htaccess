@@ -37,6 +37,8 @@ RewriteRule ^ https://genes.one%{REQUEST_URI} [R=301,L]
 
 # Private folders, dotfiles, and data files.
 RewriteRule ^(app|data|templates|migrations)(/|$) - [F,L]
+# The server's HTTPS certificate check must be able to read /.well-known/ (renewal); every other dotfile stays blocked.
+RewriteCond %{REQUEST_URI} !^/\.well-known/(?:[^/.][^/]*/)*[^/.][^/]*$
 RewriteRule (^|/)\. - [F,L]
 RewriteRule \.(sqlite|sqlite3|db|sql|log)$ - [F,L]
 
