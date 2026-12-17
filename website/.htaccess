@@ -1,3 +1,18 @@
+# BEGIN JR traffic policy
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(?:www\.)?(?:genes\.one)(?::[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{THE_REQUEST} !\s/(?:[^?\s]*/)?(?:api|webhooks?|callbacks?|pay|ipn|payments?|auth|oauth2?|checkout|stripe|\.well-known|robots\.txt|sitemap\.xml)(?:/|\?|\s) [NC]
+RewriteCond %{REQUEST_URI} !^/(?:robots\.txt|sitemap\.xml)$ [NC]
+RewriteCond %{REQUEST_URI} !/(?:api|webhooks?|callbacks?|pay|ipn|payments?|auth|oauth2?|checkout|stripe|\.well-known)(?:/|$) [NC]
+RewriteCond %{HTTP_USER_AGENT} (?:^|[^a-z0-9])(?:HTTrack|Scrapy|WebCopier|SemrushBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|PetalBot|Bytespider|CCBot)(?:$|[^a-z0-9]) [NC]
+RewriteCond %{HTTP_USER_AGENT} !(?:^|[^a-z0-9])(?:Googlebot|GoogleOther|Google-InspectionTool|Storebot-Google|AdsBot-Google|Mediapartners-Google|Google-Extended|APIs-Google|Bingbot|BingPreview|AdIdxBot|DuckDuckBot|Applebot|OAI-SearchBot|GPTBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User|Claude-Web|anthropic-ai|PerplexityBot|Perplexity-User|facebookexternalhit|Facebot|FacebookCatalog|Meta-ExternalAgent|Meta-ExternalFetcher|WhatsApp|LinkedInBot|Twitterbot|Pinterestbot|TelegramBot|Discordbot|Slackbot|Redditbot|Publer|JR-Monitor|AhrefsBot|AhrefsSiteAudit)(?:$|[^a-z0-9]) [NC]
+RewriteRule ^ - [F,L]
+</IfModule>
+# END JR traffic policy
+
 Options -Indexes
 DirectoryIndex index.php
 AddDefaultCharset UTF-8
