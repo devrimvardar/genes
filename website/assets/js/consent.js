@@ -13,10 +13,11 @@
             /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host) || host === '[::1]');
     }
 
-    // Time zones where analytics needs consent first: EU/EEA, UK, Switzerland, and
-    // Türkiye (KVKK). Every Europe/* zone counts; these are the others.
+    // Time zones where analytics needs consent first: EU/EEA, UK, and Switzerland.
+    // Every Europe/* zone counts except Europe/Istanbul (Türkiye shows no banner);
+    // these are the others.
     var consentZones = [
-        'Asia/Nicosia', 'Asia/Famagusta', 'Asia/Istanbul', 'Atlantic/Reykjavik', 'Atlantic/Canary',
+        'Asia/Nicosia', 'Asia/Famagusta', 'Atlantic/Reykjavik', 'Atlantic/Canary',
         'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Faroe', 'Arctic/Longyearbyen'
     ];
 
@@ -34,6 +35,7 @@
 
     // Unknown time zones ask for consent, so the safe answer is the default.
     function needsConsent(zone) {
+        if (zone === 'Europe/Istanbul') return false;
         return zone === '' || zone.indexOf('Europe/') === 0 || consentZones.indexOf(zone) !== -1;
     }
 
