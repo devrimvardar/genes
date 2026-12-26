@@ -67,16 +67,17 @@
 <?php foreach ($common['footer_links'] as $link): ?>
             <li><a href="<?= e($link['url']) ?>"><?= e($link['label']) ?></a></li>
 <?php endforeach; ?>
+            <li><a href="<?= e(url(page_path($locale, 'privacy'))) ?>"><?= e($common['consent']['privacy']) ?></a></li>
             <li><?php include __DIR__ . '/network-links.html'; ?></li>
         </ul>
     </footer>
 </div>
 <?php if (!empty($site['analytics'])): ?>
 <div class="consent" id="consent" hidden>
-    <p><?= e($common['consent']['text']) ?></p>
+    <p><?= e($common['consent']['text']) ?> <a href="<?= e(url(page_path($locale, 'privacy'))) ?>"><?= e($common['consent']['privacy']) ?></a></p>
     <div class="consent-actions">
-        <button class="button" type="button" data-consent="yes"><?= e($common['consent']['accept']) ?></button>
         <button class="button button-ghost" type="button" data-consent="no"><?= e($common['consent']['decline']) ?></button>
+        <button class="button button-ghost" type="button" data-consent="yes"><?= e($common['consent']['accept']) ?></button>
     </div>
 </div>
 <?php endif; ?>
