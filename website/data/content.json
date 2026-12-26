@@ -62,19 +62,24 @@
         ],
         "consent": {
             "text": {
-                "en": "We use Google Analytics to understand which pages are useful. It only runs if you allow it.",
-                "tr": "Hangi sayfaların faydalı olduğunu anlamak için Google Analytics kullanıyoruz. Yalnızca izin verirsen çalışır.",
-                "fi": "Käytämme Google Analyticsia ymmärtääksemme, mitkä sivut ovat hyödyllisiä. Se toimii vain, jos sallit sen."
+                "en": "We use Google cookies to measure visits and our ads.",
+                "tr": "Ziyaretleri ve reklamlarımızı ölçmek için Google çerezleri kullanıyoruz.",
+                "fi": "Käytämme Googlen evästeitä kävijöiden ja mainostemme mittaamiseen."
             },
-            "accept": {
-                "en": "Allow",
-                "tr": "İzin ver",
-                "fi": "Salli"
+            "privacy": {
+                "en": "Privacy",
+                "tr": "Gizlilik",
+                "fi": "Tietosuoja"
             },
             "decline": {
-                "en": "Decline",
+                "en": "Reject",
                 "tr": "Reddet",
                 "fi": "Hylkää"
+            },
+            "accept": {
+                "en": "Accept",
+                "tr": "Kabul et",
+                "fi": "Hyväksy"
             }
         },
         "github": "GitHub",

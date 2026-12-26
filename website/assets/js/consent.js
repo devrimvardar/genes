@@ -13,13 +13,9 @@
             /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host) || host === '[::1]');
     }
 
-    // Time zones where analytics needs consent first: EU/EEA, UK, and Switzerland.
-    // Every Europe/* zone counts except Europe/Istanbul (Türkiye shows no banner);
-    // these are the others.
-    var consentZones = [
-        'Asia/Nicosia', 'Asia/Famagusta', 'Atlantic/Reykjavik', 'Atlantic/Canary',
-        'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Faroe', 'Arctic/Longyearbyen'
-    ];
+    // Only the EU asks for consent first. Everyone else (UK, Switzerland, Norway, Türkiye,
+    // the rest of the world) is measured without a banner. Unknown time zones count as EU.
+    var euZones = /^(Europe\/(Vienna|Brussels|Sofia|Zagreb|Nicosia|Prague|Copenhagen|Tallinn|Helsinki|Mariehamn|Paris|Berlin|Busingen|Athens|Budapest|Dublin|Rome|Riga|Vilnius|Luxembourg|Malta|Amsterdam|Warsaw|Lisbon|Bucharest|Bratislava|Ljubljana|Madrid|Stockholm)|Asia\/(Nicosia|Famagusta)|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta)$/;
 
     function read() {
         try { return localStorage.getItem(key); } catch (error) { return null; }
@@ -33,10 +29,8 @@
         try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (error) { return ''; }
     }
 
-    // Unknown time zones ask for consent, so the safe answer is the default.
     function needsConsent(zone) {
-        if (zone === 'Europe/Istanbul') return false;
-        return zone === '' || zone.indexOf('Europe/') === 0 || consentZones.indexOf(zone) !== -1;
+        return zone === '' || euZones.test(zone);
     }
 
     function loadAnalytics() {
@@ -61,11 +55,13 @@
         var banner = document.getElementById('consent');
         if (!banner) return;
         banner.hidden = false;
+        document.documentElement.classList.add('consent-open');
         banner.addEventListener('click', function (event) {
             var value = event.target.getAttribute('data-consent');
             if (!value) return;
             save(value);
             banner.hidden = true;
+            document.documentElement.classList.remove('consent-open');
             if (value === 'yes') loadAnalytics();
         });
     });

@@ -95,10 +95,6 @@ a:focus-visible, button:focus-visible { outline: .2rem solid var(--accent); outl
 .footer-links a:hover { color: var(--text) }
 
 /* Consent */
-.consent { position: fixed; left: 2.4rem; bottom: 2.4rem; width: 48rem; padding: 2.4rem; background: var(--surface); border: 1px solid var(--line); font-size: 1.4rem; z-index: 10 }
-.consent[hidden] { display: none }
-.consent-actions { display: flex; gap: 1.2rem }
-.consent .button { margin-top: 2.4rem }
 
 /* Tablet */
 @media (min-width: 640px) and (max-width: 1279px) {
@@ -152,7 +148,6 @@ a:focus-visible, button:focus-visible { outline: .2rem solid var(--accent); outl
     .article > p, .article > .lead { font-size: 1.4rem }
     .footer { flex-direction: column; gap: 1.6rem; padding: 3.2rem 0; font-size: 1.2rem }
     .footer-links { flex-wrap: wrap; gap: 1.6rem }
-    .consent { left: 1.6rem; bottom: 1.6rem; width: 28.8rem; padding: 1.6rem; font-size: 1.3rem }
 }
 .hero .button + .button { margin-left: 1.2rem }
 
@@ -161,3 +156,23 @@ a:focus-visible, button:focus-visible { outline: .2rem solid var(--accent); outl
 .gallery img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius) }
 @media (max-width: 1279px) { .gallery { grid-template-columns: 57.6rem; gap: 1.6rem } }
 @media (max-width: 639px) { .gallery { grid-template-columns: 28.8rem } }
+
+/* Consent bar (EU only): one thin line at the bottom, Reject left, Accept right */
+.consent { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 3.2rem; padding: 1.2rem 6.4rem; background: var(--surface); border-top: 1px solid var(--line); font-size: 1.3rem; z-index: 10 }
+.consent[hidden] { display: none }
+.consent p { max-width: 80rem }
+.consent a { color: var(--text); text-decoration: underline }
+.consent-actions { display: flex; flex: none; gap: 1.2rem }
+.consent-actions .button { min-width: 12rem; justify-content: center; margin-top: 0 }
+.consent-open body { padding-bottom: 9.6rem }
+@media (min-width: 640px) and (max-width: 1279px) {
+    .consent { gap: 2.4rem; padding: 1.2rem 3.2rem }
+    .consent-actions .button { min-width: 10rem }
+    .consent-open body { padding-bottom: 9.6rem }
+}
+@media (max-width: 639px) {
+    .consent { flex-direction: column; align-items: stretch; gap: 1.2rem; padding: 1.2rem 1.6rem; font-size: 1.2rem }
+    .consent-actions { gap: .8rem }
+    .consent-actions .button { flex: 1; min-width: 0 }
+    .consent-open body { padding-bottom: 15.2rem }
+}

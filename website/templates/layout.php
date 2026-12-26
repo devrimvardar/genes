@@ -73,10 +73,10 @@
 </div>
 <?php if (!empty($site['analytics'])): ?>
 <div class="consent" id="consent" hidden>
-    <p><?= e($common['consent']['text']) ?></p>
+    <p><?= e($common['consent']['text']) ?> <a href="<?= e(url(page_path($locale, 'privacy'))) ?>"><?= e($common['consent']['privacy']) ?></a></p>
     <div class="consent-actions">
-        <button class="button" type="button" data-consent="yes"><?= e($common['consent']['accept']) ?></button>
         <button class="button button-ghost" type="button" data-consent="no"><?= e($common['consent']['decline']) ?></button>
+        <button class="button button-ghost" type="button" data-consent="yes"><?= e($common['consent']['accept']) ?></button>
     </div>
 </div>
 <?php endif; ?>
