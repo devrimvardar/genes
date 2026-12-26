@@ -13,9 +13,11 @@
             /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host) || host === '[::1]');
     }
 
-    // Only the EU asks for consent first. Everyone else (UK, Switzerland, Norway, Türkiye,
-    // the rest of the world) is measured without a banner. Unknown time zones count as EU.
-    var euZones = /^(Europe\/(Vienna|Brussels|Sofia|Zagreb|Nicosia|Prague|Copenhagen|Tallinn|Helsinki|Mariehamn|Paris|Berlin|Busingen|Athens|Budapest|Dublin|Rome|Riga|Vilnius|Luxembourg|Malta|Amsterdam|Warsaw|Lisbon|Bucharest|Bratislava|Ljubljana|Madrid|Stockholm)|Asia\/(Nicosia|Famagusta)|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta)$/;
+    // Europe asks for consent first: every Europe/* time zone (EU, UK, Switzerland, Norway, ...) plus
+    // Cyprus, Iceland, the Atlantic islands, Ceuta, and Svalbard. Türkiye and Russia/Belarus time zones
+    // are not asked, and neither is the rest of the world. Unknown time zones count as Europe.
+    var notAsked = /^Europe\/(Istanbul|Moscow|Minsk|Kirov|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kaliningrad)$/;
+    var europeZones = /^(Europe\/.+|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|Arctic\/Longyearbyen)$/;
 
     function read() {
         try { return localStorage.getItem(key); } catch (error) { return null; }
@@ -30,7 +32,7 @@
     }
 
     function needsConsent(zone) {
-        return zone === '' || euZones.test(zone);
+        return zone === '' || (!notAsked.test(zone) && europeZones.test(zone));
     }
 
     function loadAnalytics() {
