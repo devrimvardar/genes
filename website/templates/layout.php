@@ -67,6 +67,7 @@
 <?php foreach ($common['footer_links'] as $link): ?>
             <li><a href="<?= e($link['url']) ?>"><?= e($link['label']) ?></a></li>
 <?php endforeach; ?>
+            <li><a href="<?= e(url(page_path($locale, 'privacy'))) ?>"><?= e($common['consent']['privacy']) ?></a></li>
             <li><?php include __DIR__ . '/network-links.html'; ?></li>
         </ul>
     </footer>

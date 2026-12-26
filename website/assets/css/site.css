@@ -176,3 +176,6 @@ a:focus-visible, button:focus-visible { outline: .2rem solid var(--accent); outl
     .consent-actions .button { flex: 1; min-width: 0 }
     .consent-open body { padding-bottom: 15.2rem }
 }
+
+/* Text pages (privacy): space between paragraphs */
+.article > p + p { margin-top: 1.6rem }

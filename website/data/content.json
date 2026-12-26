@@ -525,6 +525,92 @@
             "fi": "PHP-sivustot tekoälyllä: käytännön ohjeet"
         }
     },
+    "privacy": {
+        "title": {
+            "en": "Privacy",
+            "tr": "Gizlilik",
+            "fi": "Tietosuoja"
+        },
+        "description": {
+            "en": "How genes.one handles visitor data: Google Analytics measures visits, Europe is asked first, and nothing else is tracked.",
+            "tr": "genes.one ziyaretçi verilerini nasıl işler: ziyaretleri Google Analytics ölçer, Avrupa'da önce onay istenir, başka bir şey izlenmez.",
+            "fi": "Miten genes.one käsittelee kävijätietoja: Google Analytics mittaa vierailuja, Euroopassa kysytään ensin lupa, mitään muuta ei seurata."
+        },
+        "sections": [
+            {
+                "title": {
+                    "en": "Who is responsible",
+                    "tr": "Kim sorumlu",
+                    "fi": "Kuka vastaa"
+                },
+                "text": {
+                    "en": "genes.one is published by Devrim Vardar (devrimvardar.com), who is responsible for the data described here. You can reach us through that website.",
+                    "tr": "genes.one, Devrim Vardar (devrimvardar.com) tarafından yayımlanır; burada anlatılan verilerden o sorumludur. Bize bu web sitesi üzerinden ulaşabilirsiniz.",
+                    "fi": "genes.one:n julkaisee Devrim Vardar (devrimvardar.com), joka vastaa tässä kuvatuista tiedoista. Meihin saa yhteyden kyseisen verkkosivuston kautta."
+                }
+            },
+            {
+                "title": {
+                    "en": "What we measure",
+                    "tr": "Neyi ölçüyoruz",
+                    "fi": "Mitä mittaamme"
+                },
+                "text": {
+                    "en": "We use Google Analytics to count visits: which pages are opened, from which country and with which type of device, and which site sent you here. Google sets cookies for this and receives this information. We use it only to understand which pages are useful.\n\nIf we advertise with Google, the same cookies can also measure how our ads perform.",
+                    "tr": "Ziyaretleri saymak için Google Analytics kullanıyoruz: hangi sayfaların açıldığı, hangi ülkeden ve hangi cihaz türüyle girildiği ve sizi hangi sitenin yönlendirdiği. Bunun için Google çerez yerleştirir ve bu bilgileri alır. Bilgileri yalnızca hangi sayfaların faydalı olduğunu anlamak için kullanıyoruz.\n\nGoogle ile reklam verirsek, aynı çerezler reklamlarımızın performansını da ölçebilir.",
+                    "fi": "Käytämme Google Analyticsia vierailujen laskemiseen: mitä sivuja avataan, mistä maasta ja millä laitetyypillä tullaan sekä mikä sivusto ohjasi sinut tänne. Google asettaa tätä varten evästeitä ja saa nämä tiedot. Käytämme tietoja vain ymmärtääksemme, mitkä sivut ovat hyödyllisiä.\n\nJos mainostamme Googlella, samat evästeet voivat mitata myös mainostemme toimivuutta."
+                }
+            },
+            {
+                "title": {
+                    "en": "Your choice",
+                    "tr": "Seçiminiz",
+                    "fi": "Valintasi"
+                },
+                "text": {
+                    "en": "If your browser indicates that you are in Europe, nothing is sent to Google until you press Accept, and nothing is ever sent if you press Reject. Elsewhere, measurement runs directly. Your choice is remembered in your browser's local storage, not in a cookie. To change it, clear this site's data in your browser. Browsers with Global Privacy Control switched on are never measured.",
+                    "tr": "Tarayıcınız Avrupa'da olduğunuzu gösteriyorsa, Kabul et'e basana kadar Google'a hiçbir şey gönderilmez; Reddet'e basarsanız hiçbir zaman gönderilmez. Başka yerlerde ölçüm doğrudan çalışır. Seçiminiz çerezde değil, tarayıcınızın yerel depolamasında hatırlanır. Değiştirmek için tarayıcınızdan bu sitenin verilerini silin. Tarayıcısında Global Privacy Control açık olan ziyaretçiler hiç ölçülmez.",
+                    "fi": "Jos selaimesi kertoo sinun olevan Euroopassa, Googlelle ei lähetetä mitään ennen kuin painat Hyväksy, eikä koskaan, jos painat Hylkää. Muualla mittaus toimii suoraan. Valintasi muistetaan selaimen paikallisessa tallennustilassa, ei evästeessä. Voit muuttaa sitä tyhjentämällä tämän sivuston tiedot selaimestasi. Selaimia, joissa Global Privacy Control on päällä, ei mitata lainkaan."
+                }
+            },
+            {
+                "title": {
+                    "en": "Other data",
+                    "tr": "Diğer veriler",
+                    "fi": "Muut tiedot"
+                },
+                "text": {
+                    "en": "There are no accounts, no forms, and no advertising profiles. Our hosting provider keeps standard server logs (such as IP address and requested page) for security. We count requests from unwanted automated bots per day without storing IP addresses or user agents; these counts are deleted after 31 days. The network menu at the bottom of the page can load small icons from rxions.com.",
+                    "tr": "Hesap, form ya da reklam profili yok. Barındırma sağlayıcımız güvenlik için standart sunucu kayıtları (IP adresi ve istenen sayfa gibi) tutar. İstenmeyen otomatik botlardan gelen istekleri IP adresi ya da tarayıcı kimliği saklamadan günlük olarak sayarız; bu sayılar 31 gün sonra silinir. Sayfanın altındaki ağ menüsü rxions.com'dan küçük simgeler yükleyebilir.",
+                    "fi": "Meillä ei ole käyttäjätilejä, lomakkeita eikä mainosprofiileja. Verkkopalvelun tarjoajamme tallentaa turvallisuussyistä tavanomaisia palvelinlokeja (kuten IP-osoite ja pyydetty sivu). Laskemme ei-toivottujen automaattisten bottien pyynnöt päivittäin tallentamatta IP-osoitteita tai selaintunnisteita; luvut poistetaan 31 päivän kuluttua. Sivun alareunan verkostovalikko voi ladata pieniä kuvakkeita osoitteesta rxions.com."
+                }
+            },
+            {
+                "title": {
+                    "en": "Your rights",
+                    "tr": "Haklarınız",
+                    "fi": "Oikeutesi"
+                },
+                "text": {
+                    "en": "Under the GDPR and similar laws you can ask what data we hold about you, ask us to correct or delete it, and object to its processing. Because we do not keep identifiable data ourselves, what we can find is usually limited to what Google Analytics stores; you can also use Google's opt-out tool (tools.google.com/dlpage/gaoptout). You can complain to the data protection authority in your country.",
+                    "tr": "GDPR ve benzeri yasalar uyarınca hakkınızdaki verileri sorabilir, düzeltilmesini ya da silinmesini isteyebilir ve işlenmesine itiraz edebilirsiniz. Kimliğinizi belirleyen veri tutmadığımız için bulabileceğimiz veriler çoğunlukla Google Analytics'te saklananlarla sınırlıdır; ayrıca Google'ın devre dışı bırakma aracını (tools.google.com/dlpage/gaoptout) kullanabilirsiniz. Ülkenizdeki veri koruma kurumuna şikâyette bulunabilirsiniz.",
+                    "fi": "GDPR:n ja vastaavien lakien nojalla voit pyytää tietoja, joita sinusta on, pyytää niiden oikaisua tai poistamista ja vastustaa niiden käsittelyä. Koska emme itse säilytä tunnistettavia tietoja, löydettävät tiedot rajoittuvat yleensä Google Analyticsiin tallentuneisiin; voit myös käyttää Googlen estotyökalua (tools.google.com/dlpage/gaoptout). Voit tehdä valituksen oman maasi tietosuojaviranomaiselle."
+                }
+            },
+            {
+                "title": {
+                    "en": "Changes",
+                    "tr": "Değişiklikler",
+                    "fi": "Muutokset"
+                },
+                "text": {
+                    "en": "We update this page when something changes. Last updated: 26 December 2026.",
+                    "tr": "Bir şey değiştiğinde bu sayfayı güncelleriz. Son güncelleme: 26 Aralık 2026.",
+                    "fi": "Päivitämme tämän sivun, kun jokin muuttuu. Viimeksi päivitetty: 26. joulukuuta 2026."
+                }
+            }
+        ]
+    },
     "404": {
         "title": {
             "en": "Page not found",
