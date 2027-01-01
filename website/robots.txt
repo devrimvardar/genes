@@ -7,9 +7,7 @@ User-agent: MJ12bot
 User-agent: DotBot
 User-agent: DataForSeoBot
 User-agent: BLEXBot
-User-agent: PetalBot
 User-agent: Bytespider
-User-agent: CCBot
 Disallow: /
 # END JR traffic policy
 

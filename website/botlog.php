@@ -6,7 +6,7 @@
 // Source of truth: webs/shared/botpolicy/botlog.php (copied to every site by apply.py).
 
 $ua = isset($_SERVER['HTTP_USER_AGENT']) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
-$bots = array('HTTrack', 'Scrapy', 'WebCopier', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'BLEXBot', 'PetalBot', 'Bytespider', 'CCBot');
+$bots = array('HTTrack', 'Scrapy', 'WebCopier', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'BLEXBot', 'Bytespider');
 $hit = '';
 foreach ($bots as $bot) {
     if (preg_match('~(?:^|[^a-z0-9])' . preg_quote($bot, '~') . '(?:$|[^a-z0-9])~i', $ua)) {
